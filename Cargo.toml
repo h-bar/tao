@@ -108,6 +108,10 @@ ndk-context = "0.1"
 percent-encoding = "2.3"
 tao-macros = { version = "0.1.4", path = "./tao-macros" }
 
+[target."cfg(target_env = \"ohos\")".dependencies]
+openharmony-ability = { git = "https://github.com/harmony-contrib/openharmony-ability.git", rev = "295a276a699ba2352addc69b8cacb6acd3be6ab1" }
+openharmony-ability-derive = { git = "https://github.com/harmony-contrib/openharmony-ability.git", rev = "295a276a699ba2352addc69b8cacb6acd3be6ab1" }
+
 [target."cfg(any(target_os = \"ios\", target_os = \"macos\"))".dependencies]
 objc2 = "0.6"
 block2 = "0.6"
@@ -179,7 +183,7 @@ objc2-foundation = { version = "0.3.2", default-features = false, features = [
   "NSProcessInfo",
 ] }
 
-[target."cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"openbsd\", target_os = \"netbsd\"))".dependencies]
+[target."cfg(all(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"openbsd\", target_os = \"netbsd\"), not(target_env = \"ohos\")))".dependencies]
 async-channel = "2"
 gtk = "0.19.0"
 gdkx11-sys = { version = "0.19.0", optional = true }
